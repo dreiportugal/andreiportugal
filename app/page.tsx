@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { ChatWidget } from "@/components/chat";
 import { Icon } from "@/components/icon";
 import { Interactions } from "@/components/interactions";
@@ -13,6 +14,7 @@ import { Stack } from "@/components/sections/stack";
 import { Timeline } from "@/components/sections/timeline";
 import { SiteHeader } from "@/components/site-header";
 import { profile } from "@/lib/resume";
+import portrait from "@/assets/portrait.webp";
 
 function Footer() {
   return (
@@ -67,7 +69,11 @@ export default function Home() {
     <>
       <SiteHeader
         icons={{
-          logo: <Logo />,
+          logo: (
+            <span className="avatar avatar-sm">
+              <Image src={portrait} alt="" sizes="2.25rem" preload className="size-full object-cover object-top" />
+            </span>
+          ),
           sun: <Icon name="sun-2-bold-duotone" />,
           moon: <Icon name="moon-bold-duotone" />,
           menu: <Icon name="hamburger-menu-linear" />,

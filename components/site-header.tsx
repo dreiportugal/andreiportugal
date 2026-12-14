@@ -115,9 +115,6 @@ export function SiteHeader({ icons }: { icons: Icons }) {
             >
               {theme === "dark" ? icons.sun : icons.moon}
             </button>
-            <a href="/resume/Ronald-Andrei-Portugal-Resume.pdf" download className="btn btn-primary hidden h-9 sm:inline-flex">
-              Resume
-            </a>
             <button
               type="button"
               className={`${control} md:hidden`}
@@ -145,9 +142,6 @@ export function SiteHeader({ icons }: { icons: Icons }) {
               </li>
             ))}
           </ul>
-          <a href="/resume/Ronald-Andrei-Portugal-Resume.pdf" download className="btn btn-primary mt-3 w-full">
-            Download resume
-          </a>
         </nav>
       </div>
     </header>

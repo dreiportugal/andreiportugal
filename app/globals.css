@@ -508,6 +508,14 @@ body {
   box-shadow: 0 0 0 4px var(--bg), 0 0 0 5px var(--line);
 }
 
+.avatar-sm {
+  display: block;
+  flex-shrink: 0;
+  width: 2.25rem;
+  height: 2.25rem;
+  box-shadow: 0 0 0 1px var(--line);
+}
+
 /* Highlighter stroke in the pop colour behind a few key words. */
 .mark {
   padding-inline: 0.15em;
