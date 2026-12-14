@@ -82,10 +82,12 @@ export function SiteHeader({ icons }: { icons: Icons }) {
         }`}
       >
         <div className="flex h-14 items-center gap-4 px-3">
-          <a href="#top" aria-label="Ronald Andrei Portugal, back to top" className="flex items-center gap-2.5">
-            {icons.logo}
-            <span className="sr-only">Ronald Andrei Portugal</span>
-          </a>
+          <div className="flex md:flex-1">
+            <a href="#top" aria-label="Ronald Andrei Portugal, back to top" className="flex items-center gap-2.5">
+              {icons.logo}
+              <span className="sr-only">Ronald Andrei Portugal</span>
+            </a>
+          </div>
 
           <nav aria-label="Primary" className="hidden md:block">
             <ul className="flex items-center text-sm">
@@ -105,7 +107,7 @@ export function SiteHeader({ icons }: { icons: Icons }) {
             </ul>
           </nav>
 
-          <div className="ml-auto flex items-center gap-2">
+          <div className="ml-auto flex items-center justify-end gap-2 md:flex-1">
             <button
               type="button"
               onClick={toggleTheme}
