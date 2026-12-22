@@ -1,9 +1,9 @@
 import type { StaticImageData } from "next/image";
-import brainbox from "@/assets/projects/brainbox.webp";
 import casacrumb from "@/assets/projects/casacrumb.webp";
 import fusedDark from "@/assets/projects/fused-dark.webp";
 import fusedLight from "@/assets/projects/fused-light.webp";
 import kahel from "@/assets/projects/kahel.webp";
+import review from "@/assets/projects/review.webp";
 import { Carousel } from "@/components/carousel";
 import { BrandIcon, Icon } from "@/components/icon";
 import { Section } from "@/components/section-head";
@@ -16,7 +16,7 @@ const SHOTS: Record<string, { light: StaticImageData; dark?: StaticImageData }> 
   fused: { light: fusedLight, dark: fusedDark },
   kahel: { light: kahel },
   casacrumb: { light: casacrumb },
-  brainbox: { light: brainbox },
+  review: { light: review },
 };
 const NO_SHOT: Record<string, { icon: SolarIconName; note: string }> = {
   store: { icon: "cart-large-2-bold-duotone", note: "In progress, preview soon" },
