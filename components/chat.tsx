@@ -6,15 +6,16 @@ type Msg = { role: "user" | "assistant"; content: string };
 
 const SUGGESTIONS = [
   "What has Andrei built with AI?",
+  "Tell me about Fused",
   "Which stack does he use most?",
-  "How does he handle security?",
-  "Tell me about the monitoring system",
+  "Explain what an API is in simple words",
 ];
 
 function Rich({ text }: { text: string }) {
-  // Tiny renderer: "- " lines become a list, everything else a paragraph.
+  // Tiny renderer: "- " lines become a list, ``` fences a code block, everything else a paragraph.
   const blocks: ReactNode[] = [];
   let list: string[] = [];
+  let code: string[] | null = null;
   const flush = () => {
     if (!list.length) return;
     blocks.push(
@@ -26,7 +27,28 @@ function Rich({ text }: { text: string }) {
     );
     list = [];
   };
+  const flushCode = () => {
+    if (!code) return;
+    blocks.push(
+      <pre key={blocks.length} tabIndex={0} className="my-2 overflow-x-auto rounded-lg border border-line bg-surface-2 p-3 font-mono text-xs leading-relaxed">
+        <code>{code.join("\n")}</code>
+      </pre>,
+    );
+    code = null;
+  };
   for (const raw of text.split("\n")) {
+    if (raw.trim().startsWith("```")) {
+      if (code) flushCode();
+      else {
+        flush();
+        code = [];
+      }
+      continue;
+    }
+    if (code) {
+      code.push(raw);
+      continue;
+    }
     const line = raw.replace(/\*\*/g, "").trim();
     if (/^[-•*]\s+/.test(line)) list.push(line.replace(/^[-•*]\s+/, ""));
     else {
@@ -35,6 +57,7 @@ function Rich({ text }: { text: string }) {
     }
   }
   flush();
+  flushCode(); // still open while the answer streams in
   return <>{blocks}</>;
 }
 
@@ -119,8 +142,8 @@ function Chat({ icons, open, onClose }: { icons: Icons; open: boolean; onClose: 
       <div className="flex items-center gap-2 border-b border-line px-4 py-2.5">
         <span className="text-brand-text">{icons.spark}</span>
         <div>
-          <p id="chat-title" className="text-sm font-medium leading-tight">Ask Andrei&apos;s resume</p>
-          <p className="text-[0.6875rem] text-subtle">Answers only from his resume</p>
+          <p id="chat-title" className="text-sm font-medium leading-tight">Ask me anything</p>
+          <p className="text-[0.6875rem] text-subtle">About Andrei, or any general question</p>
         </div>
         <button
           type="button"
@@ -157,7 +180,7 @@ function Chat({ icons, open, onClose }: { icons: Icons; open: boolean; onClose: 
         {messages.length === 0 ? (
           <div className="flex h-full flex-col justify-end">
             <p className="text-muted">
-              Ask anything about Andrei&apos;s experience, projects or skills. Answers come only from his resume.
+              Ask about Andrei&apos;s experience, projects or skills, or any general question. AI answers can be wrong, so check what matters.
             </p>
             <div className="mt-4 grid gap-2">
               {SUGGESTIONS.map((s) => (
@@ -205,7 +228,7 @@ function Chat({ icons, open, onClose }: { icons: Icons; open: boolean; onClose: 
 
       <form onSubmit={onSubmit} className="border-t border-line p-3">
         <label htmlFor="chat-input" className="sr-only">
-          Ask about Andrei&apos;s resume
+          Ask about Andrei or any general question
         </label>
         <div className="flex items-end gap-2 rounded-lg border border-line bg-surface-2 p-1.5 focus-within:border-brand/60">
           <textarea
@@ -221,7 +244,7 @@ function Chat({ icons, open, onClose }: { icons: Icons; open: boolean; onClose: 
                 send(input);
               }
             }}
-            placeholder="Ask about experience, stack, projects…"
+            placeholder="Ask about Andrei, or anything else…"
             className="max-h-28 min-h-9 flex-1 resize-none bg-transparent px-2 py-2 text-sm text-fg outline-none placeholder:text-subtle"
           />
           {busy ? (
@@ -292,8 +315,8 @@ export function ChatWidget({ icons }: { icons: Icons }) {
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
         aria-controls="chat-panel"
-        aria-label={open ? "Close resume assistant" : "Open resume assistant"}
-        title="Ask my resume ( / )"
+        aria-label={open ? "Close assistant" : "Open assistant"}
+        title="Ask me anything ( / )"
         className="btn btn-primary fixed bottom-4 right-4 z-50 size-12 rounded-full p-0 shadow-[var(--shadow)] md:bottom-6 md:right-6"
       >
         {open ? icons.close : icons.chat}

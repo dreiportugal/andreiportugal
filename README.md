@@ -13,9 +13,9 @@ npm run dev
 
 All copy lives in `lib/resume.ts`, which also feeds the AI assistant. Edit it there and the hero, stack, timeline, projects and chat stay in sync.
 
-## Resume assistant
+## Chat assistant
 
-`app/api/chat/route.ts` streams answers from any OpenAI-compatible API and is instructed to answer only from the resume. Copy `.env.example` to `.env.local` and set `AI_API_KEY` (a free [Groq](https://console.groq.com/keys) key works out of the box). With no key, it answers offline from the structured resume data (`lib/local-answer.ts`).
+`app/api/chat/route.ts` streams answers from any OpenAI-compatible API. Questions about Andrei are answered only from the resume; anything else is answered from the model's general knowledge. Copy `.env.example` to `.env.local` and set `AI_API_KEY` (a free [Groq](https://console.groq.com/keys) key works out of the box). With no key, or if the provider fails, it only answers resume questions, offline from the structured data (`lib/local-answer.ts`).
 
 ## Icons
 

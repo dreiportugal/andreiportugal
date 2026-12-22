@@ -30,7 +30,7 @@ export type Project = {
   highlights: string[];
   tech: string[];
   // Public link to a live demo or repository. Leave empty for private systems;
-  // the card then offers a walkthrough by email instead.
+  // the card then offers a demo by email instead.
   url?: string;
 };
 
@@ -160,14 +160,37 @@ export type Repo = {
   blurb: string;
   points: string[];
   tech: string[];
-  language: "TypeScript" | "JavaScript";
+  language: "TypeScript" | "JavaScript" | "Python";
+  /** Public site. Without one the card offers `video`, or says "Demo soon". */
   live?: string;
+  /** Recorded demo, for apps that cannot run in the browser. */
+  video?: string;
   status?: string;
-  /** Shown first, as a wide card. */
+  /** Gets the "Featured" label; keep it first in the list. */
   featured?: boolean;
 };
 
 export const repos: Repo[] = [
+  {
+    id: "fused",
+    name: "Fused",
+    repo: "andreispDev/fused",
+    kind: "Windows app · offline AI",
+    blurb:
+      "Learning, your files, projects, writing and code safety fused into one private AI. It explains step by step in plain words and runs on your own computer: no account, no telemetry.",
+    points: [
+      "Step-by-step lessons with a real-life example and a quiz, in English, Tagalog or Taglish",
+      "Document mode answers only from your file, lists the pages used, and says so when the answer isn't there",
+      "Grammar Checker that shows fixes about 2 seconds after you stop typing, then explains why",
+      "Projects with notes, tasks and reminders, plus a document editor that exports to Word, Excel and PDF",
+      "Linked code folders: ask about files, review proposed edits as diffs, and scan for security problems",
+      "Optional PIN lock that encrypts chats with AES-256; cloud Claude models are optional and off by default",
+    ],
+    tech: ["React", "TypeScript", "FastAPI", "Tauri", "Ollama"],
+    language: "Python",
+    video: "/demos/fused-tour.mp4",
+    featured: true,
+  },
   {
     id: "kahel",
     name: "Kahel",
@@ -183,7 +206,6 @@ export const repos: Repo[] = [
     tech: ["React Native", "Expo", "TypeScript", "AsyncStorage"],
     language: "TypeScript",
     live: "https://kahel-app-five.vercel.app",
-    featured: true,
   },
   {
     id: "casacrumb",
@@ -462,10 +484,10 @@ export function resumeContext(): string {
     "  • Monitoring: fixed cards and table rows lagging behind theme changes by suspending transitions; fixed unreadable dark-mode dropdowns; redesigned sign-in screens and sign-in code email; blocked double submits; added an interface size setting applied before first paint; per-user saved map colors; dashboard widget per category with its own permission; manual testing before merges.",
     "",
     "PUBLIC GITHUB PROJECTS (github.com/andreispDev):",
-    ...repos.map(
-      (r) =>
-        `- ${r.name} (${r.kind})${r.live ? ` — live at ${r.live}` : ""}: ${r.blurb} Tech: ${r.tech.join(", ")}.`,
-    ),
+    ...repos.flatMap((r) => [
+      `- ${r.name} (${r.kind})${r.live ? ` — live at ${r.live}` : r.video ? " — demo video in the Projects section of this site" : " — no public demo yet"}: ${r.blurb} Tech: ${r.tech.join(", ")}. Code: github.com/${r.repo}`,
+      ...r.points.map((pt) => `  • ${pt}`),
+    ]),
     "",
     "TECHNICAL SKILLS:",
     "Languages: TypeScript, JavaScript, SQL, HTML, CSS",

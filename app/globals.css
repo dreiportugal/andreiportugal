@@ -532,6 +532,52 @@ body {
   box-shadow: 0 0 0 3px color-mix(in oklab, var(--pop) 35%, transparent);
 }
 
+/* ---------- Project carousels ---------- */
+@layer components {
+  .carousel-track {
+    display: flex;
+    gap: 0.75rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    border-radius: 14px;
+  }
+  .carousel-track::-webkit-scrollbar {
+    display: none;
+  }
+  /* Slightly narrower than the track, so the next card peeks in. */
+  .carousel-slide {
+    flex: 0 0 93%;
+    min-width: 0;
+    overflow: hidden;
+    scroll-snap-align: start;
+  }
+  /* A 24px hit area around a small dot; the current one stretches. */
+  .carousel-dot {
+    display: grid;
+    place-items: center;
+    height: 1.5rem;
+    min-width: 1.5rem;
+    padding-inline: 0.5rem;
+  }
+  .carousel-dot::before {
+    content: "";
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 999px;
+    background: var(--line-strong);
+    transition: width 0.3s var(--ease-out-quint), background-color 0.2s;
+  }
+  .carousel-dot:hover::before {
+    background: var(--subtle);
+  }
+  .carousel-dot[aria-current]::before {
+    width: 1.25rem;
+    background: var(--fg);
+  }
+}
+
 /* ---------- Project thumbnails ---------- */
 @layer components {
   .thumb {

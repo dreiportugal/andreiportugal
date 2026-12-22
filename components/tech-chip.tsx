@@ -31,6 +31,9 @@ const LOGO: Record<string, BrandIconName> = {
   laravel: "laravel",
   livewire: "livewire",
   leaflet: "leaflet",
+  python: "python",
+  fastapi: "fastapi",
+  tauri: "tauri",
 };
 
 export function TechChip({ name }: { name: string }) {

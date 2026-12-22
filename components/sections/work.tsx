@@ -1,3 +1,4 @@
+import { Carousel } from "@/components/carousel";
 import { Icon } from "@/components/icon";
 import { Section } from "@/components/section-head";
 import { TechChip } from "@/components/tech-chip";
@@ -6,52 +7,55 @@ import { profile, projects, type Project } from "@/lib/resume";
 const ask = (subject: string) =>
   `mailto:${profile.email}?subject=${encodeURIComponent(subject)}`;
 
-function Row({ p }: { p: Project }) {
+function Slide({ p }: { p: Project }) {
   return (
-    <li className="group">
-      <div className="grid gap-4 p-6 md:grid-cols-[1fr_1.1fr] md:gap-8">
-        <div className="flex flex-col">
-          <span className="mb-4 grid size-10 place-items-center rounded-xl border border-line bg-accent-soft">
+    <article className="grid h-full gap-5 p-5 sm:grid-cols-[1fr_1.1fr] sm:gap-6 sm:p-6">
+      <div className="flex flex-col">
+        <div className="flex items-center gap-3">
+          <span className="grid size-10 flex-none place-items-center rounded-xl border border-line bg-accent-soft">
             <Icon name={p.icon} className="size-5 text-brand-text" />
           </span>
           <p className="text-xs text-subtle">
             {p.role}
             {p.period && ` · ${p.period}`}
           </p>
-          <h3 className="mt-1.5 text-lg font-semibold tracking-[-0.025em]">
-            {p.title}
-          </h3>
-          <p className="mt-2 text-[0.9375rem] leading-relaxed text-muted">
-            {p.blurb}
-          </p>
-          <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="Technologies">
-            {p.tech.slice(0, 5).map((t) => (
-              <TechChip key={t} name={t} />
-            ))}
-          </ul>
-          <a
-            href={ask(`Walkthrough: ${p.title}`)}
-            className="mt-auto flex w-fit items-center gap-1 pt-5 text-sm font-medium hover:text-brand-text"
-          >
-            Request a walkthrough{" "}
-            <Icon name="arrow-right-linear" className="size-3.5" />
-          </a>
         </div>
-        <ol className="space-y-3 border-line md:border-l md:pl-8">
-          {p.highlights.slice(0, 3).map((h, n) => (
-            <li
-              key={h}
-              className="flex gap-3 text-sm leading-relaxed text-muted"
-            >
-              <span className="font-mono text-xs leading-6 text-subtle">
-                0{n + 1}
-              </span>
-              {h}
-            </li>
+        <h3 className="mt-4 text-lg font-semibold tracking-[-0.025em]">{p.title}</h3>
+        <p className="mt-2 text-sm leading-relaxed text-muted">{p.blurb}</p>
+        <ul className="mb-5 mt-4 flex flex-wrap gap-1.5" aria-label="Technologies">
+          {p.tech.slice(0, 5).map((t) => (
+            <TechChip key={t} name={t} />
           ))}
-        </ol>
+        </ul>
+        {p.url ? (
+          <a
+            href={p.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-primary mt-auto h-9 w-fit px-4"
+            aria-label={`${p.title} live demo`}
+          >
+            Live demo <Icon name="arrow-right-up-linear" className="size-3.5" />
+          </a>
+        ) : (
+          <a
+            href={ask(`Demo request: ${p.title}`)}
+            className="btn btn-primary mt-auto h-9 w-fit px-4"
+            aria-label={`Request a demo of the ${p.title} by email`}
+          >
+            Request a demo <Icon name="arrow-right-linear" className="size-3.5" />
+          </a>
+        )}
       </div>
-    </li>
+      <ol className="space-y-3 border-line max-sm:border-t max-sm:pt-5 sm:border-l sm:pl-6">
+        {p.highlights.slice(0, 3).map((h, n) => (
+          <li key={h} className="flex gap-3 text-sm leading-relaxed text-muted">
+            <span className="font-mono text-xs leading-6 text-subtle">0{n + 1}</span>
+            {h}
+          </li>
+        ))}
+      </ol>
+    </article>
   );
 }
 
@@ -61,14 +65,20 @@ export function Work() {
       id="work"
       label="Work"
       title="Systems I build at work."
-      sub="Internal tools used every day by the teams I work with. The code is private, so I walk through them on request."
+      sub="Internal tools used every day by the teams I work with. The code is private, so I demo them on request."
     >
-      <ul className="grid-lines" data-reveal data-stagger>
+      <Carousel
+        label="Work systems"
+        names={projects.map((p) => p.title)}
+        icons={{
+          prev: <Icon name="alt-arrow-left-linear" />,
+          next: <Icon name="alt-arrow-right-linear" />,
+        }}
+      >
         {projects.map((p) => (
-          <Row key={p.id} p={p} />
+          <Slide key={p.id} p={p} />
         ))}
-      </ul>
-
+      </Carousel>
     </Section>
   );
 }

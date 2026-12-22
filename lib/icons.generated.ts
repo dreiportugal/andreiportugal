@@ -54,7 +54,8 @@ export const solarIconNames = [
   "monitor-bold-duotone",
   "calendar-mark-bold-duotone",
   "copy-linear",
-  "check-read-linear"
+  "check-read-linear",
+  "play-bold"
 ] as const;
 
 export type SolarIconName = (typeof solarIconNames)[number];
@@ -94,7 +95,10 @@ export const brandHex = {
   "supabase": "3FCF8E",
   "expo": "1C2024",
   "pnpm": "F69220",
-  "astro": "BC52EE"
+  "astro": "BC52EE",
+  "python": "3776AB",
+  "fastapi": "009688",
+  "tauri": "24C8D8"
 } as const;
 
 export type BrandIconName = keyof typeof brandHex;
